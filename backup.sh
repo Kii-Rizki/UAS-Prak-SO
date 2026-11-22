@@ -102,7 +102,9 @@ EOF
 
 load_conf() {
     local conf="$1"
-    [ -f "$conf" ] && [ -r "$conf" ] || die "$EXIT_ERR_CONFIG" "File konfigurasi tidak ditemukan atau tidak bisa dibaca: $conf"
+    if [ ! -f "$conf" ] || [ ! -r "$conf" ]; then
+        die "$EXIT_ERR_CONFIG" "File konfigurasi tidak ditemukan atau tidak bisa dibaca: $conf"
+    fi
     # shellcheck source=/dev/null
     source "$conf"
 
